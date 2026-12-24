@@ -7,6 +7,15 @@ authors:
     given-names: Taeyoun
     affiliation: "Hanshin University"
 version: "1.0.0"
+doi: 10.5281/zenodo.25593950
+date-released: "2026-12-24"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25593950
+    description: "This version (v1.0.0), used for the numbers of the paper"
+  - type: doi
+    value: 10.5281/zenodo.25593949
+    description: "All versions (resolves to the latest)"
 license: MIT
 repository-code: "https://github.com/composedly13/ESP32-CSI-RippleSign"
 keywords:

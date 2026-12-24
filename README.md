@@ -1,5 +1,7 @@
 # ESP32-CSI-RippleSign
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25593950.svg)](https://doi.org/10.5281/zenodo.25593950)
+
 Analysis code for the preprint
 
 > Taeyoun Kim, "Frame-Preserving Correction of Random Ripple Sign Inversion in ESP32 Wi-Fi Channel State
@@ -92,8 +94,10 @@ results/       the outputs of the scripts
 
 ## Citation
 
-Please cite the preprint above; `CITATION.cff` has the details. If you use the recordings, please also cite the
-dataset (doi: 10.57967/hf/12770).
+Please cite the preprint above; `CITATION.cff` has the details. The code is archived on Zenodo: version 1.0.0,
+which produced the numbers of the paper, has doi: [10.5281/zenodo.25593950](https://doi.org/10.5281/zenodo.25593950),
+and doi: [10.5281/zenodo.25593949](https://doi.org/10.5281/zenodo.25593949) always resolves to the latest version.
+If you use the recordings, please also cite the dataset (doi: 10.57967/hf/12770).
 
 ## License
 
