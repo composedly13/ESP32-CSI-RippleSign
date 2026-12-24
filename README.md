@@ -1,6 +1,10 @@
 # ESP32-CSI-RippleSign
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25593950.svg)](https://doi.org/10.5281/zenodo.25593950)
+[![tests](https://github.com/composedly13/ESP32-CSI-RippleSign/actions/workflows/tests.yml/badge.svg)](https://github.com/composedly13/ESP32-CSI-RippleSign/actions/workflows/tests.yml)
+![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)
+[![code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25593950.svg)](https://doi.org/10.5281/zenodo.25593950)
+[![data](https://img.shields.io/badge/data-10.57967%2Fhf%2F12770-yellow)](https://huggingface.co/datasets/TaeyounKim/ESP32-CSI-RippleSign)
+[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Analysis code for the preprint
 
@@ -16,6 +20,36 @@ ratio of the mean "+" to the mean "−" amplitude in a short window, so that eve
 The recordings are on Hugging Face:
 [TaeyounKim/ESP32-CSI-RippleSign](https://huggingface.co/datasets/TaeyounKim/ESP32-CSI-RippleSign)
 (doi: [10.57967/hf/12770](https://doi.org/10.57967/hf/12770), CC BY 4.0).
+
+![Detection by method](docs/detection_by_method.png)
+
+*Fig. 4 of the paper.* Walking against standing, 12 board-runs (4 boards × 3 runs): AUC of (a) the coefficient of
+variation over 1 s and (b) the frame-to-frame change, for the raw amplitude, the two usual remedies, two other
+frame-preserving corrections and sign rescaling. Bars: mean ± standard error; dots: board-runs; dashed: chance.
+
+## Results
+
+Motion detection in the walking runs (Table 3 of the paper; mean over the 12 board-runs; 0.5 is chance):
+
+| Method | Frames kept | Coverage (%) | AUC, CV | AUC, frame-to-frame |
+|---|---|---|---|---|
+| Raw amplitude | all | 88.4 | 0.638 | 0.389 |
+| Majority sign of the first 10 s | about half | 48.4 | 0.889 | 0.644 |
+| 16-point moving average | all | 88.4 | 0.788 | 0.507 |
+| Ripple subtraction | all | 88.4 | 0.761 | 0.517 |
+| Sign rescaling, ratio fixed from the first 10 s | all | 88.4 | 0.826 | 0.664 |
+| **Sign rescaling, 2 s windows** | **all** | **88.4** | **0.897** | **0.822** |
+
+Coverage is the share of 10 ms slots that hold a used frame. Against the majority sign, 2 s rescaling gained
++0.178 [0.110, 0.264] with the frame-to-frame change (higher in 12 of 12 board-runs) and +0.009 [−0.012, 0.025]
+with the CV (bootstrap 95% intervals over board-runs). These numbers, and every other number of the paper that
+comes from the recordings, are recomputed by
+
+```bash
+python scripts/reproduce.py --data path/to/ESP32-CSI-RippleSign/data --out results
+```
+
+which writes `results/numbers.md` (the table above is under "Table 3" there) and `results/table3_table5.csv`.
 
 ## Use the correction
 
@@ -62,6 +96,7 @@ table. The CSV files in `results/` of this repository were written by these scri
 | Fig. 1 | `paper.principle_curves` | `fig1b_b1_r01_first60s.csv` |
 
 The figures drawn by `figures.py` show the same data as the paper's figures; fonts and spacing may differ.
+`docs/detection_by_method.png` is its `fig4.png`.
 
 ### Public data sets
 
@@ -98,6 +133,33 @@ Please cite the preprint above; `CITATION.cff` has the details. The code is arch
 which produced the numbers of the paper, has doi: [10.5281/zenodo.25593950](https://doi.org/10.5281/zenodo.25593950),
 and doi: [10.5281/zenodo.25593949](https://doi.org/10.5281/zenodo.25593949) always resolves to the latest version.
 If you use the recordings, please also cite the dataset (doi: 10.57967/hf/12770).
+
+```bibtex
+@misc{kim2026signrescaling,
+  author = {Kim, Taeyoun},
+  title  = {Frame-Preserving Correction of Random Ripple Sign Inversion in {ESP32} {Wi-Fi} Channel State
+            Information for Device-Free Human Motion Sensing},
+  year   = {2026},
+  note   = {Preprint}
+}
+
+@software{kim2026ripplesigncode,
+  author    = {Kim, Taeyoun},
+  title     = {{ESP32-CSI-RippleSign}: analysis code for sign rescaling of the ripple in {ESP32} {Wi-Fi} {CSI}},
+  version   = {v1.0.0},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25593950}
+}
+
+@misc{kim2026ripplesigndata,
+  author    = {Kim, Taeyoun},
+  title     = {{ESP32-CSI-RippleSign}},
+  year      = {2026},
+  publisher = {Hugging Face},
+  doi       = {10.57967/hf/12770}
+}
+```
 
 ## License
 
