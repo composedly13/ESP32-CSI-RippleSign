@@ -1,0 +1,3 @@
+ap,group,recordings,period,median_r2,frames,hi,stbc,legacy,pairs_all,sw_all,ind_all,pairs_hi,sw_hi,ind_hi,leg_maj,leg_hi,leg_hi_maj,leg_r2_max,switch_all,indep_all,switch_hi,indep_hi,hi_share,stbc_share
+TP-Link TL-WR840N,no people,6,16,0.534047,180930,24,180224,706,180924,14,153.602,23,0,0,706,1,1,0.70413,7.73806e-05,0.000848984,0,0,0.000132648,0.996098
+TP-Link TL-WR840N,people,6,15.75,0.637591,180980,4637,180393,587,180974,30,191.706,4631,0,0,583,2,2,0.73093,0.00016577,0.0010593,0,0,0.0256216,0.996757

@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+title: "ESP32-CSI-RippleSign: analysis code for sign rescaling of the ripple in ESP32 Wi-Fi CSI"
+message: "If you use this code, please cite the paper below."
+type: software
+authors:
+  - family-names: Kim
+    given-names: Taeyoun
+    affiliation: "Hanshin University"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/composedly13/ESP32-CSI-RippleSign"
+keywords:
+  - Wi-Fi sensing
+  - channel state information
+  - ESP32
+  - cyclic shift diversity
+  - motion detection
+preferred-citation:
+  type: article
+  title: "Frame-Preserving Correction of Random Ripple Sign Inversion in ESP32 Wi-Fi Channel State Information for Device-Free Human Motion Sensing"
+  authors:
+    - family-names: Kim
+      given-names: Taeyoun
+      affiliation: "Hanshin University"
+  year: 2026
+  status: preprint
+references:
+  - type: data
+    title: "ESP32-CSI-RippleSign"
+    authors:
+      - family-names: Kim
+        given-names: Taeyoun
+        affiliation: "Hanshin University"
+    year: 2026
+    doi: 10.57967/hf/12770
+    url: "https://huggingface.co/datasets/TaeyounKim/ESP32-CSI-RippleSign"
+    license: CC-BY-4.0

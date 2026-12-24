@@ -1,0 +1,6 @@
+,auc_cv,auc_change
+signscale_win0.5s,1,0
+signscale_win10s,5,3
+signscale_win1s,0,2
+signscale_win2s,5,5
+signscale_win5s,1,2
