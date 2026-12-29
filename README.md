@@ -2,14 +2,20 @@
 
 [![tests](https://github.com/composedly13/ESP32-CSI-RippleSign/actions/workflows/tests.yml/badge.svg)](https://github.com/composedly13/ESP32-CSI-RippleSign/actions/workflows/tests.yml)
 ![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)
-[![code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25593950.svg)](https://doi.org/10.5281/zenodo.25593950)
+[![code DOI](https://img.shields.io/badge/code%20DOI-10.5281%2Fzenodo.25593950-blue)](https://doi.org/10.5281/zenodo.25593950)
 [![data](https://img.shields.io/badge/data-10.57967%2Fhf%2F12770-yellow)](https://huggingface.co/datasets/TaeyounKim/ESP32-CSI-RippleSign)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Analysis code for the preprint
 
 > Taeyoun Kim, "Frame-Preserving Correction of Random Ripple Sign Inversion in ESP32 Wi-Fi Channel State
-> Information for Device-Free Human Motion Sensing," preprint, 2026.
+> Information for Device-Free Human Motion Sensing," Preprints.org, 2026. doi: [10.20944/preprints202612.3149.v1](https://doi.org/10.20944/preprints202612.3149.v1)
+
+Video explanation (8 min, no background in Wi-Fi needed):
+
+<p align="center">
+<a href="https://www.youtube.com/watch?v=BVqrXWy6JRI"><img src="docs/video-thumbnail.jpg" width="75%" alt="Video: Why Wi-Fi Sees Motion in an Empty Room"></a>
+</p>
 
 An 802.11n access point with two transmit chains delays the second chain by a cyclic shift, which leaves a ripple
 along the subcarriers of the CSI that a single-antenna ESP32 measures. With the ipTIME AX2004T router studied here,
@@ -140,7 +146,9 @@ If you use the recordings, please also cite the dataset (doi: 10.57967/hf/12770)
   title  = {Frame-Preserving Correction of Random Ripple Sign Inversion in {ESP32} {Wi-Fi} Channel State
             Information for Device-Free Human Motion Sensing},
   year   = {2026},
-  note   = {Preprint}
+  publisher = {Preprints.org},
+  note   = {Preprint},
+  doi    = {10.20944/preprints202612.3149.v1}
 }
 
 @software{kim2026ripplesigncode,

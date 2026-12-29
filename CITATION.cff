@@ -35,6 +35,10 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0003-3921-6386"
   year: 2026
   status: preprint
+  doi: "10.20944/preprints202612.3149.v1"
+  url: "https://www.preprints.org/manuscript/202612.3149/v1"
+  publisher:
+    name: "Preprints.org"
 references:
   - type: data
     title: "ESP32-CSI-RippleSign"
